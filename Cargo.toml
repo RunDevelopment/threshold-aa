@@ -1,0 +1,19 @@
+[package]
+name = "threshold_aa"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.40", features = ["derive"] }
+clap_derive = "4.5.40"
+comfy-table = { version = "7.1.4", default-features = false }
+image = "0.25.6"
+rayon = "1.10.0"
+resize = "0.8.8"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "benchmark"
+harness = false
