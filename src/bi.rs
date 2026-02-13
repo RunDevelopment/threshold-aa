@@ -517,49 +517,48 @@ impl AreaStrategy for ExactArea {
             IntersectionPoints::Two(-(c + d) / (a + b), -d / b)
         };
 
-        if let IntersectionPoints::Two(i1, i2) = intersection_points {
-            if (i1 - i2).abs() < EPSILON {
-                // Here's another special case: if both intersection points have the same x value, then the "curve" is
-                // a cross that divides the plane into 4 quadrants. In that case, our cool integral is useless, because
-                // the function isn't continuous.
-                // Luckily, a cross is a very simple shape. The cross is defined by the 2 poles (in x and y) of the
-                // hyperbola, so we just need to find the center point of the cross. We already found the x coordinate,
-                // now for y.
-                //   g(y) = -(y*c + d) / (y*a + b)
-                // We just need to make y*a+b zero. a!=0, so we get y=-b/a.
-                let center_x = (i1 + i2) * 0.5;
-                let center_y = -b / a;
+        if let IntersectionPoints::Two(i1, i2) = intersection_points
+            && (i1 - i2).abs() < EPSILON
+        {
+            // Here's another special case: if both intersection points have the same x value, then the "curve" is
+            // a cross that divides the plane into 4 quadrants. In that case, our cool integral is useless, because
+            // the function isn't continuous.
+            // Luckily, a cross is a very simple shape. The cross is defined by the 2 poles (in x and y) of the
+            // hyperbola, so we just need to find the center point of the cross. We already found the x coordinate,
+            // now for y.
+            //   g(y) = -(y*c + d) / (y*a + b)
+            // We just need to make y*a+b zero. a!=0, so we get y=-b/a.
+            let center_x = (i1 + i2) * 0.5;
+            let center_y = -b / a;
 
-                // The center might be outside, and we have to handle that...
-                if !ZERO_TO_ONE.contains(&center_x) {
-                    if !ZERO_TO_ONE.contains(&center_y) {
-                        // the center is completely outside the square. The area is either 0 or 1.
-                        return if sample_middle() { 1.0 } else { 0.0 };
-                    } else {
-                        // we just see a line at y=center_y.
-                        //   sample(x=0.5,y=0)-threshold = x*y*a + x*b + y*c + d = 0.5*b + d
-                        let area = center_y;
-                        return if 0.5 * b + d > 0.0 { area } else { 1.0 - area };
-                    }
+            // The center might be outside, and we have to handle that...
+            if !ZERO_TO_ONE.contains(&center_x) {
+                if !ZERO_TO_ONE.contains(&center_y) {
+                    // the center is completely outside the square. The area is either 0 or 1.
+                    return if sample_middle() { 1.0 } else { 0.0 };
                 } else {
-                    // center_x is inside the square.
-                    if !ZERO_TO_ONE.contains(&center_y) {
-                        // we just see a line at x=center_x.
-                        //   sample(x=0,y=0.5)-threshold = x*y*a + x*b + y*c + d = 0.5*c + d
-                        let area = center_x;
-                        return if 0.5 * c + d > 0.0 { area } else { 1.0 - area };
+                    // we just see a line at y=center_y.
+                    //   sample(x=0.5,y=0)-threshold = x*y*a + x*b + y*c + d = 0.5*b + d
+                    let area = center_y;
+                    return if 0.5 * b + d > 0.0 { area } else { 1.0 - area };
+                }
+            } else {
+                // center_x is inside the square.
+                if !ZERO_TO_ONE.contains(&center_y) {
+                    // we just see a line at x=center_x.
+                    //   sample(x=0,y=0.5)-threshold = x*y*a + x*b + y*c + d = 0.5*c + d
+                    let area = center_x;
+                    return if 0.5 * c + d > 0.0 { area } else { 1.0 - area };
+                } else {
+                    // the entire cross is inside the square.
+                    // Also, the cross makes a checker-board pattern for the area, so we just need to check the threshold
+                    // at any of the 4 corners of the square. We'll go with sample(x=0,y=0)-threshold = d.
+                    let checker_area_00 = center_x * center_y + (1.0 - center_x) * (1.0 - center_y);
+                    return if d > 0.0 {
+                        checker_area_00
                     } else {
-                        // the entire cross is inside the square.
-                        // Also, the cross makes a checker-board pattern for the area, so we just need to check the threshold
-                        // at any of the 4 corners of the square. We'll go with sample(x=0,y=0)-threshold = d.
-                        let checker_area_00 =
-                            center_x * center_y + (1.0 - center_x) * (1.0 - center_y);
-                        return if d > 0.0 {
-                            checker_area_00
-                        } else {
-                            1.0 - checker_area_00
-                        };
-                    }
+                        1.0 - checker_area_00
+                    };
                 }
             }
         }

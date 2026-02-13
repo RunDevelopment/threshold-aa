@@ -95,16 +95,18 @@ pub struct EdgeMap {
     edges: Box<[U]>,
     blocks_per_line: usize,
     width: usize,
+    #[allow(unused)]
     height: usize,
 }
 impl EdgeMap {
+    #[allow(unused)]
     pub fn is_edge(&self, x: usize, y: usize) -> bool {
         debug_assert!(x < self.width && y < self.height);
 
         self.edges[y * self.blocks_per_line + x / BITS] & (1 << (x % BITS)) != 0
     }
 
-    pub fn iter_x(&self, y: usize) -> XIter {
+    pub fn iter_x(&self, y: usize) -> XIter<'_> {
         XIter {
             width: self.width,
             blocks: &self.edges[y * self.blocks_per_line..],

@@ -10,12 +10,15 @@ pub fn measure(data: &dyn DataSource, strategy: impl AreaStrategy) -> TestResult
 }
 
 pub struct TestResult {
+    #[allow(unused)]
     pub count: u32,
+    #[allow(unused)]
     pub mse: f64,
     pub psnr: f64,
     pub max_error: (f64, Bilinear),
 }
 impl TestResult {
+    #[allow(unused)]
     fn print(&self, name: &str) {
         println!("{name}: PSNR={:.2} MAX={:.4}", self.psnr, self.max_error.0);
     }
