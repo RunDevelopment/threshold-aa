@@ -3,3 +3,9 @@
 This Rust project is the implementation of a thresholding algorithm with various anti-aliasing techniques. The techniques are described and explained in my blog post: [Thresholding with Anti-Aliasing](http://localhost:3000/blog/thresholding-with-anti-aliasing).
 
 ## Usage
+
+- `cargo run --release -- --help` will print usage information.
+- `cargo run --release -- images` will re-create the images in the `output/` directory.
+- `cargo run --release -- quality` will re-create `quality.md`.
+- `cargo run --release -- kernel <args>` will create an image of a bilinear kernel.
+- `cargo run` will run some debug code.
