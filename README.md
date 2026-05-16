@@ -2,6 +2,8 @@
 
 This Rust project is the implementation of a thresholding algorithm with various anti-aliasing techniques. The techniques are described and explained in my blog post: [Thresholding with Anti-Aliasing](https://rundevelopment.github.io/blog/thresholding-with-anti-aliasing).
 
+This repo serves purely as a way of open-sourcing the techniques discussed in the article. I do not intend on maintaining or further improving this code.
+
 ## Usage
 
 - `cargo run --release -- --help` will print usage information.
