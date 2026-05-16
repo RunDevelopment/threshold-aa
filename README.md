@@ -9,3 +9,9 @@ This Rust project is the implementation of a thresholding algorithm with various
 - `cargo run --release -- quality` will re-create `quality.md`.
 - `cargo run --release -- kernel <args>` will create an image of a bilinear kernel.
 - `cargo run` will run some debug code.
+
+## License
+
+The flower image and its derivatives are CC0. The [original flower image](https://pxhere.com/en/photo/1118987) is by an unknown artist and also licensed under CC0.
+
+All other files in this repo are licensed under the MIT license.
